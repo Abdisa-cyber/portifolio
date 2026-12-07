@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abdisa Teso | Software Engineer &amp; Full-Stack Developer</title>
+  <!-- Google Fonts: Inter & Noto Sans Ethiopic for crisp Amharic rendering -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Ethiopic', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              darkBg: '#0b1117',
+              darkCard: '#131c26',
+              darkBorder: '#1f2d3d',
+              emerald: '#10b981',
+              emeraldLight: '#22c55e',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Typewriter caret & floating badge animations */
+    @keyframes blinkCaret {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+    .typing-cursor {
+      display: inline-block;
+      width: 3px;
+      height: 1.05em;
+      background-color: #10b981;
+      margin-left: 4px;
+      vertical-align: -0.08em;
+      border-radius: 2px;
+      animation: blinkCaret 0.85s infinite;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .float-badge {
+      animation: floatSlow 3.6s ease-in-out infinite;
+    }
+
+    /* Arch Portrait Frame matching the video reference */
+    .arch-frame {
+      border-radius: 9999px 9999px 28px 28px;
+    }
+
+    /* Smooth skill progress bar transition */
+    .skill-bar-fill {
+      transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b1117;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1f2d3d;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #10b981;
+    }
+
+    /* Print styling for CV download */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #cvPrintableArea, #cvPrintableArea * {
+        visibility: visible;
+      }
+      #cvPrintableArea {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0b1117] dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-emerald-500 selection:text-slate-950">
+
+  <!-- ==================== STICKY TOP NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/85 dark:bg-[#0b1117]/85 border-b border-slate-200 dark:border-[#1f2d3d] transition-colors duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#home" class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white flex items-center gap-0.5">
+        Abdisa<span class="text-emerald-500">.</span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center space-x-8" aria-label="Primary Navigation">
+        <a href="#home" data-nav="home" class="nav-link relative py-1 text-sm font-medium text-emerald-500 transition-colors">
+          Home
+          <span class="nav-indicator absolute bottom-0 left-0 w-full h-0.5 bg-emerald-500 rounded-full transition-all duration-300"></span>
+        </a>
+        <a href="#about" data-nav="about" class="nav-link relative py-1 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-emerald-500 dark:hover:text-emerald-400 transition-colors">
+          About
+          <span class="nav-indicator absolute bottom-0 left-0 w-0 h-0.5 bg-emerald-500 rounded-full transition-all duration-300"></span>
+        </a>
+        <a href="#skills" data-nav="skills" class="nav-link relative py-1 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-emerald-500 dark:hover:text-emerald-400 transition-colors">
+          Skills
+          <span class="nav-indicator absolute bottom-0 left-0 w-0 h-0.5 bg-emerald-500 rounded-full transition-all duration-300"></span>
+        </a>
+        <a href="#projects" data-nav="projects" class="nav-link relative py-1 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-emerald-500 dark:hover:text-emerald-400 transition-colors">
+          Projects
+          <span class="nav-indicator absolute bottom-0 left-0 w-0 h-0.5 bg-emerald-500 rounded-full transition-all duration-300"></span>
+        </a>
+        <a href="#contact" data-nav="contact" class="nav-link relative py-1 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-emerald-500 dark:hover:text-emerald-400 transition-colors">
+          Contact
+          <span class="nav-indicator absolute bottom-0 left-0 w-0 h-0.5 bg-emerald-500 rounded-full transition-all duration-300"></span>
+        </a>
+      </nav>
+
+      <!-- Right Controls: Dark/Light Theme Toggle & Mobile Menu Button -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="themeToggle" type="button" aria-label="Toggle Dark or Light Mode"
+          class="p-2.5 rounded-xl bg-slate-100 dark:bg-[#131c26] border border-slate-200 dark:border-[#1f2d3d] text-slate-700 dark:text-slate-200 hover:border-emerald-500 dark:hover:border-emerald-500 transition-all cursor-pointer">
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg id="sunIcon" class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <!-- Moon Icon (shown in light mode) -->
+          <svg id="moonIcon" class="w-5 h-5 block dark:hidden text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle Mobile Navigation Menu"
+          class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-[#131c26] border border-slate-200 dark:border-[#1f2d3d] text-slate-700 dark:text-slate-200 hover:border-emerald-500 transition-all cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-[#1f2d3d] bg-white dark:bg-[#0b1117] px-4 py-4 space-y-2">
+      <a href="#home" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-emerald-500 bg-emerald-500/10">Home</a>
+      <a href="#about" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#131c26]">About</a>
+      <a href="#skills" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#131c26]">Skills</a>
+      <a href="#projects" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#131c26]">Projects</a>
+      <a href="#contact" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#131c26]">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="home" class="relative overflow-hidden py-14 sm:py-20 lg:py-28">
+      <!-- Ambient emerald glows -->
+      <div class="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-emerald-500/10 blur-3xl"></div>
+      <div class="pointer-events-none absolute bottom-0 right-0 w-96 h-96 rounded-full bg-emerald-500/10 blur-3xl"></div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+
+          <!-- Left Column: Greeting, Non-Disappearing Typewriter Role, Trilingual Intro, CTAs & Socials -->
+          <div class="lg:col-span-7 space-y-6 text-left">
+            <!-- Welcome Pill -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-600 dark:text-emerald-400 text-xs sm:text-sm font-medium">
+              <span>👋</span>
+              <span>Welcome to my portfolio</span>
+            </div>
+
+            <!-- Main Heading & Continuous Typewriter Role -->
+            <div class="space-y-3">
+              <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+                Hello, I'm <br />
+                <span class="text-emerald-500">Abdisa Teso</span>
+              </h1>
+
+              <!-- Always-visible minimum height so the role line never jumps or disappears -->
+              <div class="min-h-[2.25rem] sm:min-h-[2.6rem] flex items-center">
+                <p class="text-xl sm:text-2xl lg:text-[1.7rem] font-bold text-slate-700 dark:text-slate-200">
+                  I'm a <span id="typingRole" class="text-emerald-500">Software Developer</span><span class="typing-cursor" aria-hidden="true"></span>
+                </p>
+              </div>
+            </div>
+
+            <!-- Short Intro + Trilingual Fluency Note -->
+            <div class="space-y-2.5 max-w-2xl">
+              <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                I am a passionate Software Engineering student from <span class="text-slate-900 dark:text-white font-semibold">Addis Ababa, Ethiopia</span>, focused on building modern web applications, software systems, and creative digital solutions. I speak <span class="text-emerald-500 font-semibold">Afaan Oromoo, Amharic, and English</span> fluently.
+              </p>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span class="font-semibold text-emerald-500">Afaan Oromoo:</span> Barataa Injinariingii Sooftiweerii Finfinnee, Itoophiyaa irraa; afaan <span class="font-medium text-slate-800 dark:text-slate-200">Afaan Oromoo, Amharic fi English</span> nan dubbadha.
+              </p>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <span class="font-semibold text-emerald-500">አማርኛ:</span> በአዲስ አበባ፣ ኢትዮጵያ የሶፍትዌር ኢንጂነሪንግ ተማሪ ነኝ፤ <span class="font-medium text-slate-800 dark:text-slate-200">አፋን ኦሮሞ፣ አማርኛ እና እንግሊዝኛ</span> አቀላጥፌ እናገራለሁ።
+              </p>
+            </div>
+
+            <!-- Primary CTA Buttons -->
+            <div class="flex flex-wrap items-center gap-4 pt-1">
+              <a href="#projects" id="exploreWorkBtn"
+                class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-sm sm:text-base shadow-lg shadow-emerald-500/20 transition-all hover:-translate-y-0.5 cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                </svg>
+                <span>Explore My Work</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                </svg>
+              </a>
+
+              <button id="openCvBtn" type="button"
+                class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white dark:bg-[#131c26] border border-slate-300 dark:border-[#1f2d3d] hover:border-emerald-500 dark:hover:border-emerald-500 text-slate-800 dark:text-slate-100 font-semibold text-sm sm:text-base transition-all hover:-translate-y-0.5 cursor-pointer">
+                <svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                </svg>
+                <span>Download My CV</span>
+              </button>
+            </div>
+
+            <!-- Social Icon Circles (GitHub, LinkedIn, Email, Phone, Telegram, WhatsApp) -->
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <!-- GitHub -->
+              <a href="https://github.com/Abdisa-cyber" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" title="GitHub: @Abdisa-cyber"
+                class="w-11 h-11 rounded-full bg-white dark:bg-[#131c26] border border-slate-200 dark:border-[#1f2d3d] hover:border-emerald-500 dark:hover:border-emerald-500 text-slate-700 dark:text-slate-300 hover:text-emerald-500 flex items-center justify-center transition-all hover:-translate-y-0.5">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
+                </svg>
+              </a>
+
+              <!-- LinkedIn -->
+              <a href="https://www.linkedin.com/in/abdisa-teso-196613364" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" title="LinkedIn: Abdisa Teso"
+                class="w-11 h-11 rounded-full bg-white dark:bg-[#131c26] border border-slate-200 dark:border-[#1f2d3d] hover:border-emerald-500 dark:hover:border-emerald-500 text-slate-700 dark:text-slate-300 hover:text-emerald-500 flex items-center justify-center transition-all hover:-translate-y-0.5">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
+                </svg>
+              </a>
+
+              <!-- Email -->
+              <a href="mailto:abdisateso438@gmail.com" aria-label="Email Abdisa Teso" title="Email: abdisateso438@gmail.com"
+                class="w-11 h-11 rounded-full bg-white dark:bg-[#131c26] border border-slate-200 dark:border-[#1f2d3d] hover:border-emerald-500 dark:hover:border-emerald-500 text-slate-700 dark:text-slate-300 hover:text-emerald-500 flex items-center justify-center transition-all hover:-translate-y-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+              </a>
+
+              <!-- Phone -->
+              <a href="tel:+251987094599" aria-label="Call 0987094599" title="Phone: 0987094599"
+                class="w-11 h-11 rounded-full bg-white dark:bg-[#131c26] border border-slate-200 dark:border-[#1f2d3d] hover:border-emerald-500 dark:hover:border-emerald-500 text-slate-700 dark:text-slate-300 hover:text-emerald-500 flex items-center justify-center transition-all hover:-translate-y-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+              </a>
+
+              <!-- Telegram (@Cyberabdi) -->
+              <a href="https://t.me/Cyberabdi" target="_blank" rel="noopener noreferrer" aria-label="Telegram @Cyberabdi" title="Telegram: @Cyberabdi"
+                class="w-11 h-11 rounded-full bg-white dark:bg-[#131c26] border border-slate-200 dark:border-[#1f2d3d] hover:border-emerald-500 dark:hover:border-emerald-500 text-slate-700 dark:text-slate-300 hover:text-emerald-500 flex items-center justify-center transition-all hover:-translate-y-0.5">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                </svg>
+              </a>
+
+              <!-- WhatsApp (Abdi ke) -->
+              <a href="https://wa.me/251987094599" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Abdi ke" title="WhatsApp: Abdi ke"
+                class="w-11 h-11 rounded-full bg-white dark:bg-[#131c26] border border-slate-200 dark:border-[#1f2d3d] hover:border-emerald-500 dark:hover:border-emerald-500 text-slate-700 dark:text-slate-300 hover:text-emerald-500 flex items-center justify-center transition-all hover:-translate-y-0.5">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Arch Portrait Image with SVG Fallback & Floating Badge -->
+          <div class="lg:col-span-5 flex justify-center lg:justify-end">
+            <div class="relative w-72 sm:w-80 md:w-88">
+              <!-- Emerald Backdrop Glow -->
+              <div class="absolute -inset-2 arch-frame bg-gradient-to-b from-emerald-500/40 via-emerald-500/10 to-transparent blur-md"></div>
+
+              <!-- Arch Portrait Container -->
+              <div class="relative arch-frame overflow-hidden bg-slate-200 dark:bg-[#131c26] border-2 border-emerald-500/50 shadow-2xl shadow-emerald-500/15 aspect-[4/5]">
+                <img
+                  id="heroPortraitImg"
+                  src="IMG_20261126_144205_327.jpg"
+                  alt="Abdisa Teso Portrait"
+                  class="w-full h-full object-cover object-top"
+                />
+
+                <!-- Inline SVG Avatar Fallback (shown cleanly if IMG_20261126_144205_327.jpg fails to load) -->
+                <svg id="heroFallbackSvg" class="hidden w-full h-full bg-[#131c26]" viewBox="0 0 320 400" role="img" aria-label="Abdisa Teso Avatar">
+                  <defs>
+                    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#131c26" />
+                      <stop offset="100%" stop-color="#0b1117" />
+                    </linearGradient>
+                  </defs>
+                  <rect width="320" height="400" fill="url(#bgGrad)" />
+                  <circle cx="160" cy="145" r="56" fill="#10b981" fill-opacity="0.2" stroke="#10b981" stroke-width="2.5" />
+                  <circle cx="160" cy="135" r="30" fill="#10b981" fill-opacity="0.85" />
+                  <path d="M88 292c0-40 32-68 72-68s72 28 72 68" fill="#10b981" fill-opacity="0.75" />
+                  <text x="160" y="340" text-anchor="middle" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="18" font-weight="700">Abdisa Teso</text>
+                  <text x="160" y="364" text-anchor="middle" fill="#10b981" font-family="Inter, sans-serif" font-size="12" font-weight="600">Addis Ababa, Ethiopia</text>
+                </svg>
+
+                <!-- Subtle bottom gradient overlay -->
+                <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0b1117]/80 via-transparent to-transparent"></div>
+              </div>
+
+              <!-- Floating Badge -->
+              <div class="float-badge absolute -bottom-4 -left-4 sm:-left-6 z-10 flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-white dark:bg-[#131c26] border border-slate-200 dark:border-[#1f2d3d] shadow-xl">
+                <span class="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-500 flex items-center justify-center font-mono font-bold text-xs">
+                  &lt;/&gt;
+                </span>
+                <div>
+                  <p class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white leading-tight">&lt;/&gt; Creative Developer</p>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400">Addis Ababa, ET</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT ME SECTION ==================== -->
+    <section id="about" class="py-20 sm:py-24 border-t border-slate-200/70 dark:border-[#1f2d3d]/70 bg-white/40 dark:bg-[#0d141c]/50">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="text-center max-w-2xl mx-auto mb-14 space-y-2">
+          <p class="text-xs sm:text-sm font-bold uppercase tracking-widest text-emerald-500">GET TO KNOW ME</p>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">About Me</h2>
+          <p class="text-sm sm:text-base text-slate-500 dark:text-slate-400">Waa'ee Koo • ስለ እኔ</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <!-- Left: English, Amharic, and Afaan Oromoo Bio -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h3 class="text-2xl font-bold text-slate-900 dark:text-white">Who Am I?</h3>
+
+              <!-- Language View Filter -->
+              <div class="inline-flex rounded-xl bg-slate-100 dark:bg-[#131c26] p-1 border border-slate-200 dark:border-[#1f2d3d]">
+                <button type="button" data-bio-lang="all" class="bio-lang-btn px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-500 text-slate-950 transition-all cursor-pointer">All (3)</button>
+                <button type="button" data-bio-lang="en" class="bio-lang-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-500 transition-all cursor-pointer">English</button>
+                <button type="button" data-bio-lang="am" class="bio-lang-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-500 transition-all cursor-pointer">አማርኛ</button>
+                <button type="button" data-bio-lang="om" class="bio-lang-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-500 transition-all cursor-pointer">Afaan Oromoo</button>
+              </div>
+            </div>
+
+            <!-- English Bio -->
+            <div data-bio-block="en" class="bio-block space-y-2">
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-500">English</span>
+              <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-base">
+                My name is <span class="font-semibold text-emerald-500">Abdisa Teso</span>. I am a Software Engineering student from Addis Ababa, Ethiopia, passionate about building modern web applications, software systems, and creative digital tools. My goal is to become a professional Full-Stack Software Developer and use technology to solve real-world problems.
+              </p>
+            </div>
+
+            <!-- Amharic Bio -->
+            <div data-bio-block="am" class="bio-block space-y-2 pt-1 border-l-2 border-emerald-500 pl-4">
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-500">አማርኛ (Amharic)</span>
+              <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-base">
+                ስሜ <span class="font-semibold text-emerald-500">አብዲሳ ቴሶ (Abdisa Teso)</span> ነው። በአዲስ አበባ፣ ኢትዮጵያ የሶፍትዌር ኢንጂነሪንግ ተማሪ ስሆን ዘመናዊ ዌብሳይቶችን እና አፕሊኬሽኖችን በመገንባት ላይ እገኛለሁ። ዋና አላማዬ ብቁ Full-Stack Software Developer በመሆን በቴክኖሎጂ የታገዙ መፍትሄዎችን በመፍጠር የማህበረሰቡን ችግሮች መፍታት ነው።
+              </p>
+            </div>
+
+            <!-- Afaan Oromoo Bio -->
+            <div data-bio-block="om" class="bio-block space-y-2 pt-1 border-l-2 border-emerald-500/70 pl-4">
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-500">Afaan Oromoo</span>
+              <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-base">
+                Maqaan koo <span class="font-semibold text-emerald-500">Abdisa Teso</span> jedhama. Ani barataa Injinariingii Sooftiweerii Finfinnee, Itoophiyaa keessatti argamu yoo ta'u, weebsaayitii fi moosaajii ammayyaa ijaaruu irratti fedhii guddaan qaba. Kaayyoon koo inni guddaan Full-Stack Software Developer cimaa ta'uun teeknooloojiitti fayyadamee rakkoolee hawaasaa furuu dha.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: Quick Facts Card -->
+          <div class="lg:col-span-5">
+            <div class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#131c26] border border-slate-200 dark:border-[#1f2d3d] shadow-lg space-y-4">
+              <div class="pb-3 border-b border-slate-100 dark:border-[#1f2d3d]">
+                <span class="block text-xs font-semibold uppercase tracking-wider text-emerald-500">Name:</span>
+                <span class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Abdisa Teso</span>
+              </div>
+
+              <div class="pb-3 border-b border-slate-100 dark:border-[#1f2d3d]">
+                <span class="block text-xs font-semibold uppercase tracking-wider text-emerald-500">Location:</span>
+                <span class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Addis Ababa, Ethiopia</span>
+              </div>
+
+              <div class="pb-3 border-b border-slate-100 dark:border-[#1f2d3d]">
+                <span class="block text-xs font-semibold uppercase tracking-wider text-emerald-500 mb-1.5">Languages:</span>
+                <p class="text-sm sm:text-base font-semibold text-slate-900 dark:text-white mb-2">Afaan Oromoo, Amharic, English</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">Afaan Oromoo</span>
+                  <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">Amharic</span>
+                  <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">English</span>
+                </div>
+              </div>
+
+              <div>
+                <span class="block text-xs font-semibold uppercase tracking-wider text-emerald-500">Goal:</span>
+                <span class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Full-Stack Software Developer</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MY SKILLS SECTION ==================== -->
+    <section id="skills" class="py-20 sm:py-24 border-t border-slate-200/70 dark:border-[#1f2d3d]/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="text-center max-w-2xl mx-auto mb-10 space-y-2">
+          <p class="text-xs sm:text-sm font-bold uppercase tracking-widest text-emerald-500">MY EXPERTISE</p>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">My Skills</h2>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400">Technologies and tools I use to build modern applications.</p>
+        </div>
+
+        <!-- Skill Filter Pills -->
+        <div id="skillFilters" class="flex flex-wrap items-center justify-center gap-2.5 mb-12">
+          <button type="button" data-skill-cat="All" class="skill-tab px-5 py-2 rounded-full text-sm font-semibold bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/20 transition-all cursor-pointer">All</button>
+          <button type="button" data-skill-cat="Frontend" class="skill-tab px-5 py-2 rounded-full text-sm font-semibold bg-white dark:bg-[#131c26] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#1f2d3d] hover:border-emerald-500 transition-all cursor-pointer">Frontend</button>
+          <button type="button" data-skill-cat="Backend" class="skill-tab px-5 py-2 rounded-full text-sm font-semibold bg-white dark:bg-[#131c26] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#1f2d3d] hover:border-emerald-500 transition-all cursor-pointer">Backend</button>
+          <button type="button" data-skill-cat="Database" class="skill-tab px-5 py-2 rounded-full text-sm font-semibold bg-white dark:bg-[#131c26] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#1f2d3d] hover:border-emerald-500 transition-all cursor-pointer">Database</button>
+          <button type="button" data-skill-cat="Tools" class="skill-tab px-5 py-2 rounded-full text-sm font-semibold bg-white dark:bg-[#131c26] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#1f2d3d] hover:border-emerald-500 transition-all cursor-pointer">Tools</button>
+        </div>
+
+        <!-- Skills Cards Grid -->
+        <div id="skillsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== FEATURED PROJECTS SECTION ==================== -->
+    <section id="projects" class="py-20 sm:py-24 border-t border-slate-200/70 dark:border-[#1f2d3d]/70 bg-white/40 dark:bg-[#0d141c]/50">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="text-center max-w-2xl mx-auto mb-10 space-y-2">
+          <p class="text-xs sm:text-sm font-bold uppercase tracking-widest text-emerald-500">MY WORK</p>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Featured Projects</h2>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400">
+            Repositories from <a href="https://github.com/Abdisa-cyber" target="_blank" rel="noopener noreferrer" class="text-emerald-500 hover:underline font-medium">@Abdisa-cyber</a> — click any card or button to open GitHub or inspect details.
+          </p>
+        </div>
+
+        <!-- Project Filter Pills (All, Web, Mobile) -->
+        <div id="projectFilters" class="flex flex-wrap items-center justify-center gap-2.5 mb-8">
+          <button type="button" data-proj-cat="All" class="proj-tab px-5 py-2 rounded-full text-sm font-semibold bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/20 transition-all cursor-pointer">All</button>
+          <button type="button" data-proj-cat="Web" class="proj-tab px-5 py-2 rounded-full text-sm font-semibold bg-white dark:bg-[#131c26] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#1f2d3d] hover:border-emerald-500 transition-all cursor-pointer">Web</button>
+          <button type="button" data-proj-cat="Mobile" class="proj-tab px-5 py-2 rounded-full text-sm font-semibold bg-white dark:bg-[#131c26] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#1f2d3d] hover:border-emerald-500 transition-all cursor-pointer">Mobile</button>
+        </div>
+
+        <!-- Live GitHub Sync Status -->
+        <div id="githubSyncStatus" class="text-center text-xs text-slate-500 dark:text-slate-400 mb-6">
+          Loading repositories from GitHub (@Abdisa-cyber)...
+        </div>
+
+        <!-- Projects Grid -->
+        <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+        <!-- View All Repositories Link -->
+        <div class="text-center mt-12">
+          <a href="https://github.com/Abdisa-cyber" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-white dark:bg-[#131c26] border border-slate-300 dark:border-[#1f2d3d] hover:border-emerald-500 dark:hover:border-emerald-500 text-slate-800 dark:text-white font-semibold text-sm transition-all hover:-translate-y-0.5">
+            <svg class="w-5 h-5 text-emerald-500" fill="currentColor" viewBox="0 0 24 24">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
+            </svg>
+            <span>Open GitHub Profile (@Abdisa-cyber)</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT ME SECTION ==================== -->
+    <section id="contact" class="py-20 sm:py-24 border-t border-slate-200/70 dark:border-[#1f2d3d]/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="text-center max-w-2xl mx-auto mb-14 space-y-2">
+          <p class="text-xs sm:text-sm font-bold uppercase tracking-widest text-emerald-500">GET IN TOUCH</p>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Contact Me</h2>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400">Have a project or opportunity? Let's work together.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Left Card: Contact Details -->
+          <div class="lg:col-span-5">
+            <div class="h-full p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#131c26] border border-slate-200 dark:border-[#1f2d3d] shadow-lg space-y-5">
+              <div class="space-y-2">
+                <h3 class="text-2xl font-bold text-slate-900 dark:text-white">Let's Talk</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Reach out for software development projects, internships, or collaborations in Afaan Oromoo, Amharic, or English.
+                </p>
+              </div>
+
+              <div class="space-y-3.5 text-sm">
+                <div>
+                  <span class="block text-xs font-bold uppercase tracking-wider text-emerald-500">Email</span>
+                  <a href="mailto:abdisateso438@gmail.com" class="font-medium text-slate-800 dark:text-slate-200 hover:text-emerald-500 break-all">abdisateso438@gmail.com</a>
+                </div>
+
+                <div>
+                  <span class="block text-xs font-bold uppercase tracking-wider text-emerald-500">Phone</span>
+                  <a href="tel:+251987094599" class="font-medium text-slate-800 dark:text-slate-200 hover:text-emerald-500">0987094599</a>
+                </div>
+
+                <div>
+                  <span class="block text-xs font-bold uppercase tracking-wider text-emerald-500">Location</span>
+                  <span class="font-medium text-slate-800 dark:text-slate-200">Addis Ababa, Ethiopia</span>
+                </div>
+
+                <div>
+                  <span class="block text-xs font-bold uppercase tracking-wider text-emerald-500">GitHub</span>
+                  <a href="https://github.com/Abdisa-cyber" target="_blank" rel="noopener noreferrer" class="font-medium text-slate-800 dark:text-slate-200 hover:text-emerald-500 break-all">https://github.com/Abdisa-cyber</a>
+                </div>
+
+                <div>
+                  <span class="block text-xs font-bold uppercase tracking-wider text-emerald-500">LinkedIn</span>
+                  <a href="https://www.linkedin.com/in/abdisa-teso-196613364" target="_blank" rel="noopener noreferrer" class="font-medium text-slate-800 dark:text-slate-200 hover:text-emerald-500 break-all">https://www.linkedin.com/in/abdisa-teso-196613364</a>
+                </div>
+
+                <div>
+                  <span class="block text-xs font-bold uppercase tracking-wider text-emerald-500">Telegram</span>
+                  <a href="https://t.me/Cyberabdi" target="_blank" rel="noopener noreferrer" class="font-medium text-slate-800 dark:text-slate-200 hover:text-emerald-500">@Cyberabdi</a>
+                </div>
+
+                <div>
+                  <span class="block text-xs font-bold uppercase tracking-wider text-emerald-500">WhatsApp</span>
+                  <a href="https://wa.me/251987094599" target="_blank" rel="noopener noreferrer" class="font-medium text-slate-800 dark:text-slate-200 hover:text-emerald-500">Abdi ke (0987094599)</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Card: Working Contact Form -->
+          <div class="lg:col-span-7">
+            <form id="contactForm" class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#131c26] border border-slate-200 dark:border-[#1f2d3d] shadow-lg space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="senderName" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Your Name</label>
+                  <input type="text" id="senderName" required placeholder="Enter your name"
+                    class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-[#0b1117] border border-slate-200 dark:border-[#1f2d3d] text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-emerald-500 transition-colors" />
+                </div>
+                <div>
+                  <label for="senderEmail" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Your Email</label>
+                  <input type="email" id="senderEmail" required placeholder="you@example.com"
+                    class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-[#0b1117] border border-slate-200 dark:border-[#1f2d3d] text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-emerald-500 transition-colors" />
+                </div>
+              </div>
+
+              <div>
+                <label for="messageSubject" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Subject</label>
+                <input type="text" id="messageSubject" required placeholder="Message subject"
+                  class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-[#0b1117] border border-slate-200 dark:border-[#1f2d3d] text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-emerald-500 transition-colors" />
+              </div>
+
+              <div>
+                <label for="messageBody" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Your Message</label>
+                <textarea id="messageBody" rows="5" required placeholder="Write your message..."
+                  class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-[#0b1117] border border-slate-200 dark:border-[#1f2d3d] text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-emerald-500 transition-colors resize-none"></textarea>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3">
+                <button type="submit"
+                  class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-sm sm:text-base shadow-lg shadow-emerald-500/20 transition-all hover:-translate-y-0.5 cursor-pointer">
+                  <span>Send Message</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"></path>
+                  </svg>
+                </button>
+              </div>
+
+              <div id="formStatusBanner" class="hidden p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-sm text-emerald-700 dark:text-emerald-300"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-slate-200 dark:border-[#1f2d3d] bg-white dark:bg-[#0b1117] py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <a href="#home" class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+        Abdisa<span class="text-emerald-500">.</span>
+      </a>
+
+      <p class="text-sm text-slate-500 dark:text-slate-400 text-center">
+        &copy; 2026 Abdisa Teso. All Rights Reserved.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-4 text-slate-500 dark:text-slate-400">
+        <a href="https://github.com/Abdisa-cyber" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-500 text-sm font-medium transition-colors">GitHub</a>
+        <a href="https://www.linkedin.com/in/abdisa-teso-196613364" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-500 text-sm font-medium transition-colors">LinkedIn</a>
+        <a href="https://t.me/Cyberabdi" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-500 text-sm font-medium transition-colors">Telegram</a>
+        <a href="https://wa.me/251987094599" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-500 text-sm font-medium transition-colors">WhatsApp</a>
+        <a href="mailto:abdisateso438@gmail.com" class="hover:text-emerald-500 text-sm font-medium transition-colors">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== INTERACTIVE CV MODAL ==================== -->
+  <div id="cvModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="cvModalTitle">
+    <div class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-[#131c26] border border-slate-200 dark:border-[#1f2d3d] shadow-2xl">
+      <div class="sticky top-0 z-10 flex items-center justify-between px-6 py-4 bg-white/95 dark:bg-[#131c26]/95 border-b border-slate-200 dark:border-[#1f2d3d]">
+        <h3 id="cvModalTitle" class="text-lg font-bold text-slate-900 dark:text-white">Curriculum Vitae — Abdisa Teso</h3>
+        <div class="flex items-center gap-2">
+          <button id="printCvBtn" type="button"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-semibold text-xs sm:text-sm transition-colors cursor-pointer">
+            <span>Print / Save PDF</span>
+          </button>
+          <button id="closeCvBtn" type="button" aria-label="Close CV Modal"
+            class="p-2 rounded-xl bg-slate-100 dark:bg-[#0b1117] text-slate-600 dark:text-slate-300 hover:text-emerald-500 cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="cvPrintableArea" class="p-6 sm:p-8 space-y-6 text-slate-800 dark:text-slate-200">
+        <div class="border-b border-slate-200 dark:border-[#1f2d3d] pb-5">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Abdisa Teso</h2>
+          <p class="text-emerald-500 font-semibold text-sm sm:text-base mt-1">Software Engineering Student &amp; Full-Stack Software Developer</p>
+          <div class="flex flex-wrap gap-x-5 gap-y-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-3">
+            <span>Addis Ababa, Ethiopia</span>
+            <span>0987094599 (WhatsApp: Abdi ke)</span>
+            <span>Telegram: @Cyberabdi</span>
+            <span>abdisateso438@gmail.com</span>
+            <span>github.com/Abdisa-cyber</span>
+            <span>Languages: Afaan Oromoo, Amharic, English</span>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-500 mb-2">Profile Summary</h4>
+          <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            Software Engineering student based in Addis Ababa, Ethiopia with hands-on experience building responsive web interfaces, backend logic, databases, and software applications. Fluent in Afaan Oromoo, Amharic, and English.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-500 mb-2">Core Technical Skills</h4>
+          <p class="text-sm text-slate-600 dark:text-slate-300">
+            HTML5, CSS3, JavaScript, React, PHP, Python, C++, MySQL, Git &amp; GitHub.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PROJECT DETAILS & GITHUB MODAL ==================== -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="projModalTitle">
+    <div class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-[#131c26] border border-slate-200 dark:border-[#1f2d3d] shadow-2xl">
+      <div class="sticky top-0 z-10 flex items-center justify-between px-6 py-4 bg-white/95 dark:bg-[#131c26]/95 border-b border-slate-200 dark:border-[#1f2d3d]">
+        <div class="flex items-center gap-2.5">
+          <span id="projModalCategory" class="px-2.5 py-1 rounded-lg text-xs font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-500">Web</span>
+          <span id="projModalStatusBadge" class="hidden px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30">In Progress</span>
+        </div>
+        <button id="closeProjModalBtn" type="button" aria-label="Close Project Modal"
+          class="p-2 rounded-xl bg-slate-100 dark:bg-[#0b1117] text-slate-600 dark:text-slate-300 hover:text-emerald-500 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6">
+        <div>
+          <h3 id="projModalTitle" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Project Title</h3>
+          <p id="projModalMeta" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1.5"></p>
+        </div>
+
+        <div class="p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-[#0b1117] border border-slate-200 dark:border-[#1f2d3d]">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-500 mb-2">About This Project</h4>
+          <p id="projModalDesc" class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-500 mb-2.5">Tech Stack</h4>
+          <div id="projModalTags" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+          <a id="projModalGitHubLink" href="https://github.com/Abdisa-cyber" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-sm shadow-lg shadow-emerald-500/20 transition-all">
+            <span>Open Repository on GitHub</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+
+          <a id="projModalSecondaryLink" href="https://github.com/Abdisa-cyber" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-slate-100 dark:bg-[#0b1117] hover:border-emerald-500 border border-slate-200 dark:border-[#1f2d3d] text-slate-900 dark:text-white font-bold text-sm transition-all">
+            <span id="projModalSecondaryText">Live Demo / Profile</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toastNotification" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+    <div class="flex items-center gap-3 px-5 py-3.5 rounded-xl bg-slate-900 dark:bg-[#131c26] text-white border border-emerald-500/40 shadow-2xl">
+      <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+      <p id="toastText" class="text-sm font-medium"></p>
+    </div>
+  </div>
+
+  <!-- ==================== PORTFOLIO SCRIPTS ==================== -->
+  <script>
+    (function () {
+      // 1. DARK / LIGHT THEME TOGGLE
+      const htmlEl = document.documentElement;
+      const themeToggleBtn = document.getElementById('themeToggle');
+      const savedTheme = localStorage.getItem('abdisa_portfolio_theme');
+
+      if (savedTheme === 'light') {
+        htmlEl.classList.remove('dark');
+      } else {
+        htmlEl.classList.add('dark');
+      }
+
+      themeToggleBtn.addEventListener('click', () => {
+        htmlEl.classList.toggle('dark');
+        const isDark = htmlEl.classList.contains('dark');
+        localStorage.setItem('abdisa_portfolio_theme', isDark ? 'dark' : 'light');
+      });
+
+      // 2. MOBILE MENU TOGGLE
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+        });
+      });
+
+      // 3. PORTRAIT IMAGE WITH SVG FALLBACK
+      const heroImg = document.getElementById('heroPortraitImg');
+      const heroFallbackSvg = document.getElementById('heroFallbackSvg');
+
+      heroImg.addEventListener('error', () => {
+        heroImg.classList.add('hidden');
+        heroFallbackSvg.classList.remove('hidden');
+      });
+
+      // 4. CONTINUOUS NON-DISAPPEARING TYPEWRITER ROLE ANIMATION
+      // Keeps at least one character visible at all times so the role line never looks blank.
+      const roles = [
+        'Software Developer',
+        'Future Developer',
+        'Full-Stack Developer',
+        'Technology Enthusiast'
+      ];
+      const typingEl = document.getElementById('typingRole');
+      let roleIdx = 0;
+      let charIdx = roles[0].length;
+      let deleting = true;
+
+      function runTypewriter() {
+        const current = roles[roleIdx];
+
+        if (deleting) {
+          // Stop deleting at index 1 so a character remains visible during transition
+          if (charIdx > 1) {
+            charIdx--;
+            typingEl.textContent = current.slice(0, charIdx);
+            setTimeout(runTypewriter, 45);
+          } else {
+            deleting = false;
+            roleIdx = (roleIdx + 1) % roles.length;
+            setTimeout(runTypewriter, 140);
+          }
+        } else {
+          if (charIdx < roles[roleIdx].length) {
+            charIdx++;
+            typingEl.textContent = roles[roleIdx].slice(0, charIdx);
+            setTimeout(runTypewriter, 80);
+          } else {
+            deleting = true;
+            setTimeout(runTypewriter, 1750);
+          }
+        }
+      }
+
+      setTimeout(runTypewriter, 1750);
+
+      // 5. ACTIVE NAV HIGHLIGHT ON SCROLL
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      function updateActiveNav() {
+        const scrollPos = window.scrollY + 150;
+        sections.forEach(sec => {
+          const top = sec.offsetTop;
+          const height = sec.offsetHeight;
+          const id = sec.getAttribute('id');
+          if (scrollPos >= top && scrollPos < top + height) {
+            navLinks.forEach(link => {
+              const bar = link.querySelector('.nav-indicator');
+              if (link.dataset.nav === id) {
+                link.classList.add('text-emerald-500');
+                link.classList.remove('text-slate-600', 'dark:text-slate-300');
+                if (bar) bar.classList.replace('w-0', 'w-full');
+              } else {
+                link.classList.remove('text-emerald-500');
+                link.classList.add('text-slate-600', 'dark:text-slate-300');
+                if (bar) bar.classList.replace('w-full', 'w-0');
+              }
+            });
+          }
+        });
+      }
+      window.addEventListener('scroll', updateActiveNav);
+
+      // 6. TRILINGUAL BIO FILTER (All / English / Amharic / Afaan Oromoo)
+      const bioBtns = document.querySelectorAll('.bio-lang-btn');
+      const bioBlocks = document.querySelectorAll('.bio-block');
+
+      bioBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const lang = btn.dataset.bioLang;
+          bioBtns.forEach(b => {
+            b.className = 'bio-lang-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-500 transition-all cursor-pointer';
+          });
+          btn.className = 'bio-lang-btn px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-500 text-slate-950 transition-all cursor-pointer';
+
+          bioBlocks.forEach(block => {
+            if (lang === 'all' || block.dataset.bioBlock === lang) {
+              block.classList.remove('hidden');
+            } else {
+              block.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // 7. SKILLS DATA & FILTERING
+      const skillsData = [
+        { name: 'HTML5', category: 'Frontend', percent: 90 },
+        { name: 'CSS3', category: 'Frontend', percent: 85 },
+        { name: 'JavaScript', category: 'Frontend', percent: 82 },
+        { name: 'React', category: 'Frontend', percent: 78 },
+        { name: 'PHP', category: 'Backend', percent: 80 },
+        { name: 'Python & C++', category: 'Backend', percent: 76 },
+        { name: 'MySQL', category: 'Database', percent: 82 },
+        { name: 'Git & GitHub', category: 'Tools', percent: 85 }
+      ];
+
+      const skillsGrid = document.getElementById('skillsGrid');
+      const skillTabs = document.querySelectorAll('.skill-tab');
+
+      function renderSkills(category = 'All') {
+        const list = category === 'All'
+          ? skillsData
+          : skillsData.filter(item => item.category === category);
+
+        skillsGrid.innerHTML = list.map(skill => `
+          <div class="p-6 rounded-2xl bg-white dark:bg-[#131c26] border border-slate-200 dark:border-[#1f2d3d] hover:border-emerald-500/60 shadow-sm transition-all">
+            <div class="flex items-start justify-between mb-4">
+              <div>
+                <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">${skill.name}</h3>
+                <span class="text-xs font-medium text-slate-500 dark:text-slate-400">${skill.category}</span>
+              </div>
+              <span class="text-sm font-bold text-emerald-500">${skill.percent}%</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-[#0b1117] overflow-hidden">
+              <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-emerald-500 to-green-400" style="width: ${skill.percent}%"></div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      skillTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          skillTabs.forEach(t => {
+            t.className = 'skill-tab px-5 py-2 rounded-full text-sm font-semibold bg-white dark:bg-[#131c26] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#1f2d3d] hover:border-emerald-500 transition-all cursor-pointer';
+          });
+          tab.className = 'skill-tab px-5 py-2 rounded-full text-sm font-semibold bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/20 transition-all cursor-pointer';
+          renderSkills(tab.dataset.skillCat);
+        });
+      });
+
+      renderSkills('All');
+
+      // 8. FEATURED PROJECTS (GITHUB API + ALWAYS-WORKING FALLBACKS INCLUDING IN PROGRESS)
+      const projectsGrid = document.getElementById('projectsGrid');
+      const projectTabs = document.querySelectorAll('.proj-tab');
+      const githubSyncStatus = document.getElementById('githubSyncStatus');
+
+      const fallbackProjects = [
+        {
+          id: 'proj-web-suite',
+          title: 'Full-Stack Web Projects (@Abdisa-cyber)',
+          category: 'Web',
+          inProgress: false,
+          description: 'Responsive web applications and front-end/back-end software repositories maintained under github.com/Abdisa-cyber.',
+          tags: ['HTML5', 'CSS3', 'JavaScript', 'PHP', 'MySQL'],
+          repoUrl: 'https://github.com/Abdisa-cyber?tab=repositories',
+          liveUrl: 'https://github.com/Abdisa-cyber',
+          stars: 0,
+          updated: 'Active'
+        },
+        {
+          id: 'proj-mobile-app',
+          title: 'Mobile & Cross-Platform App Work',
+          category: 'Mobile',
+          inProgress: false,
+          description: 'Mobile-friendly application concepts, responsive interfaces, and software engineering projects hosted on GitHub.',
+          tags: ['Mobile UI', 'JavaScript', 'API', 'Git'],
+          repoUrl: 'https://github.com/Abdisa-cyber',
+          liveUrl: 'https://github.com/Abdisa-cyber',
+          stars: 0,
+          updated: 'Active'
+        },
+        {
+          id: 'proj-in-progress',
+          title: 'Smart Digital Platform (In Progress)',
+          category: 'Web',
+          inProgress: true,
+          description: 'Currently under active development in Addis Ababa—building modular features, clean UI components, and backend integration on GitHub.',
+          tags: ['In Progress', 'Full-Stack', 'GitHub'],
+          repoUrl: 'https://github.com/Abdisa-cyber',
+          liveUrl: 'https://github.com/Abdisa-cyber',
+          stars: 0,
+          updated: 'In Progress'
+        }
+      ];
+
+      let projectsList = [...fallbackProjects];
+      let activeProjCategory = 'All';
+
+      // Project Modal References
+      const projectModal = document.getElementById('projectModal');
+      const closeProjModalBtn = document.getElementById('closeProjModalBtn');
+      const projModalCategory = document.getElementById('projModalCategory');
+      const projModalStatusBadge = document.getElementById('projModalStatusBadge');
+      const projModalTitle = document.getElementById('projModalTitle');
+      const projModalMeta = document.getElementById('projModalMeta');
+      const projModalDesc = document.getElementById('projModalDesc');
+      const projModalTags = document.getElementById('projModalTags');
+      const projModalGitHubLink = document.getElementById('projModalGitHubLink');
+      const projModalSecondaryLink = document.getElementById('projModalSecondaryLink');
+      const projModalSecondaryText = document.getElementById('projModalSecondaryText');
+
+      function openProjectModal(project) {
+        projModalCategory.textContent = project.category;
+        projModalTitle.textContent = project.title;
+        projModalMeta.textContent = `Repository: ${project.repoUrl} • Status: ${project.updated || 'Active'} • ★ ${project.stars || 0}`;
+        projModalDesc.textContent = project.description;
+
+        if (project.inProgress) {
+          projModalStatusBadge.classList.remove('hidden');
+        } else {
+          projModalStatusBadge.classList.add('hidden');
+        }
+
+        projModalTags.innerHTML = project.tags.map(tag => `
+          <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25">${tag}</span>
+        `).join('');
+
+        projModalGitHubLink.href = project.repoUrl || 'https://github.com/Abdisa-cyber';
+        projModalSecondaryLink.href = project.liveUrl || project.repoUrl || 'https://github.com/Abdisa-cyber';
+        projModalSecondaryText.textContent = project.liveUrl && project.liveUrl !== project.repoUrl ? 'Open Live Demo' : 'Open GitHub Profile';
+
+        projectModal.classList.remove('hidden');
+        projectModal.classList.add('flex');
+      }
+
+      function closeProjectModal() {
+        projectModal.classList.add('hidden');
+        projectModal.classList.remove('flex');
+      }
+
+      closeProjModalBtn.addEventListener('click', closeProjectModal);
+      projectModal.addEventListener('click', (e) => {
+        if (e.target === projectModal) closeProjectModal();
+      });
+
+      function classifyRepo(repo) {
+        const combined = `${repo.name || ''} ${repo.description || ''} ${repo.language || ''}`.toLowerCase();
+        if (combined.includes('mobile') || combined.includes('android') || combined.includes('flutter') || combined.includes('react-native')) {
+          return 'Mobile';
+        }
+        return 'Web';
+      }
+
+      function prettifyName(name) {
+        return name.replace(/[-_]+/g, ' ').replace(/\b\w/g, ch => ch.toUpperCase());
+      }
+
+      function renderProjects(category = 'All') {
+        const filtered = category === 'All'
+          ? projectsList
+          : projectsList.filter(p => p.category === category);
+
+        projectsGrid.innerHTML = filtered.map(proj => `
+          <article data-project-id="${proj.id}" role="button" tabindex="0"
+            class="project-card group cursor-pointer flex flex-col justify-between p-6 sm:p-7 rounded-2xl bg-white dark:bg-[#131c26] border border-slate-200 dark:border-[#1f2d3d] hover:border-emerald-500 shadow-lg hover:shadow-emerald-500/10 hover:-translate-y-1 transition-all duration-300">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-500">${proj.category}</span>
+                ${proj.inProgress
+                  ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30">In Progress</span>`
+                  : `<span class="text-xs text-slate-400 group-hover:text-emerald-500 transition-colors">Details &amp; GitHub ↗</span>`
+                }
+              </div>
+
+              <h3 class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-emerald-500 transition-colors mb-2.5">${proj.title}</h3>
+
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-5">${proj.description}</p>
+
+              <div class="flex flex-wrap gap-2 mb-6">
+                ${proj.tags.map(tag => `
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-[#0b1117] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#1f2d3d]">${tag}</span>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 pt-2">
+              <button type="button" data-modal-id="${proj.id}"
+                class="open-details-btn inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-semibold text-xs sm:text-sm transition-colors cursor-pointer">
+                <span>Project Details</span>
+              </button>
+              <a href="${proj.repoUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()"
+                class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 font-semibold text-xs sm:text-sm transition-colors">
+                <span>Open GitHub ↗</span>
+              </a>
+            </div>
+          </article>
+        `).join('');
+
+        // Make every card and details button reliably open the project modal with direct GitHub links
+        document.querySelectorAll('.project-card').forEach(card => {
+          const openHandler = () => {
+            const found = projectsList.find(item => String(item.id) === String(card.dataset.projectId));
+            if (found) openProjectModal(found);
+          };
+          card.addEventListener('click', openHandler);
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openHandler();
+            }
+          });
+        });
+      }
+
+      async function fetchGitHubRepos() {
+        try {
+          const res = await fetch('https://api.github.com/users/Abdisa-cyber/repos?sort=updated&per_page=12');
+          if (!res.ok) throw new Error('GitHub API response not OK');
+          const repos = await res.json();
+
+          if (Array.isArray(repos) && repos.length > 0) {
+            const mapped = repos.map(repo => {
+              const tags = [];
+              if (repo.language) tags.push(repo.language);
+              if (Array.isArray(repo.topics) && repo.topics.length > 0) {
+                tags.push(...repo.topics.slice(0, 3));
+              }
+              const descLower = (repo.description || '').toLowerCase();
+              const isWip = descLower.includes('progress') || descLower.includes('wip') || (Array.isArray(repo.topics) && (repo.topics.includes('in-progress') || repo.topics.includes('wip')));
+              if (isWip) tags.unshift('In Progress');
+              if (tags.length === 0) tags.push('GitHub');
+
+              return {
+                id: repo.id,
+                title: prettifyName(repo.name),
+                category: classifyRepo(repo),
+                inProgress: isWip,
+                description: repo.description || `GitHub repository by Abdisa Teso (${repo.html_url}). Click to open on GitHub.`,
+                tags: [...new Set(tags)],
+                repoUrl: repo.html_url,
+                liveUrl: repo.homepage && repo.homepage.trim() !== '' ? repo.homepage : repo.html_url,
+                stars: repo.stargazers_count || 0,
+                updated: repo.updated_at ? new Date(repo.updated_at).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : 'GitHub'
+              };
+            });
+
+            // Keep an In Progress showcase item visible if none of the fetched repos are marked in-progress
+            const hasWip = mapped.some(item => item.inProgress);
+            projectsList = hasWip ? mapped : [...mapped, fallbackProjects[2]];
+            githubSyncStatus.innerHTML = `Loaded <span class="text-emerald-500 font-semibold">${mapped.length} GitHub repositories</span> from <a href="https://github.com/Abdisa-cyber" target="_blank" rel="noopener noreferrer" class="underline hover:text-emerald-500">github.com/Abdisa-cyber</a>`;
+          } else {
+            projectsList = [...fallbackProjects];
+            githubSyncStatus.innerHTML = `Showing featured projects &amp; In Progress work for <a href="https://github.com/Abdisa-cyber" target="_blank" rel="noopener noreferrer" class="text-emerald-500 underline">@Abdisa-cyber</a>`;
+          }
+        } catch (err) {
+          projectsList = [...fallbackProjects];
+          githubSyncStatus.innerHTML = `Showing featured projects &amp; In Progress work for <a href="https://github.com/Abdisa-cyber" target="_blank" rel="noopener noreferrer" class="text-emerald-500 underline">@Abdisa-cyber</a>`;
+        }
+        renderProjects(activeProjCategory);
+      }
+
+      projectTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          projectTabs.forEach(t => {
+            t.className = 'proj-tab px-5 py-2 rounded-full text-sm font-semibold bg-white dark:bg-[#131c26] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#1f2d3d] hover:border-emerald-500 transition-all cursor-pointer';
+          });
+          tab.className = 'proj-tab px-5 py-2 rounded-full text-sm font-semibold bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/20 transition-all cursor-pointer';
+          activeProjCategory = tab.dataset.projCat;
+          renderProjects(activeProjCategory);
+        });
+      });
+
+      renderProjects('All');
+      fetchGitHubRepos();
+
+      // 9. CV MODAL CONTROLS
+      const cvModal = document.getElementById('cvModal');
+      const openCvBtn = document.getElementById('openCvBtn');
+      const closeCvBtn = document.getElementById('closeCvBtn');
+      const printCvBtn = document.getElementById('printCvBtn');
+
+      openCvBtn.addEventListener('click', () => {
+        cvModal.classList.remove('hidden');
+        cvModal.classList.add('flex');
+      });
+
+      closeCvBtn.addEventListener('click', () => {
+        cvModal.classList.add('hidden');
+        cvModal.classList.remove('flex');
+      });
+
+      cvModal.addEventListener('click', (e) => {
+        if (e.target === cvModal) {
+          cvModal.classList.add('hidden');
+          cvModal.classList.remove('flex');
+        }
+      });
+
+      printCvBtn.addEventListener('click', () => {
+        window.print();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          cvModal.classList.add('hidden');
+          cvModal.classList.remove('flex');
+          closeProjectModal();
+        }
+      });
+
+      // 10. CONTACT FORM SUBMISSION & TOAST
+      const contactForm = document.getElementById('contactForm');
+      const formStatusBanner = document.getElementById('formStatusBanner');
+      const toastEl = document.getElementById('toastNotification');
+      const toastText = document.getElementById('toastText');
+
+      function showToast(msg) {
+        toastText.textContent = msg;
+        toastEl.classList.remove('translate-y-20', 'opacity-0');
+        setTimeout(() => {
+          toastEl.classList.add('translate-y-20', 'opacity-0');
+        }, 4000);
+      }
+
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('senderName').value.trim();
+        const email = document.getElementById('senderEmail').value.trim();
+        const subject = document.getElementById('messageSubject').value.trim();
+        const message = document.getElementById('messageBody').value.trim();
+
+        const mailtoUrl = `mailto:abdisateso438@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`From: ${name} (${email})\n\n${message}`)}`;
+
+        formStatusBanner.classList.remove('hidden');
+        formStatusBanner.innerHTML = `Message prepared for <strong>abdisateso438@gmail.com</strong>. <a href="${mailtoUrl}" class="underline font-bold">Click here if your mail app did not open</a>, or message Abdisa on Telegram (<strong>@Cyberabdi</strong>) / WhatsApp (<strong>Abdi ke</strong>).`;
+
+        showToast('Message ready for abdisateso438@gmail.com!');
+        window.location.href = mailtoUrl;
+      });
+    })();
+  </script>
+</body>
+</html>
